@@ -77,37 +77,28 @@ class Game:
 
 
         if self.streak>1:
-            self.particles.append(particles.Flame(pygame.Vector2(30, 50), self.streak))    
+            self.particles.append(particles.Flame(pygame.Vector2(30, 50), self.streak))
 
         if pygame.mouse.get_just_pressed()[0]:
             self.mousePressEvent(mpos)
 
-        if self.game_over_check():
-            self.draw_game_over()
-                
-                    
-
         for p in reversed(self.particles):
             if p.update():
                 self.particles.remove(p)
-        
-    def draw_given_objects(self, buffer,objects): 
-        for k in range(3):
-            drawn_object = objects[k]
-            for i in drawn_object.cubes:
-                buffer.blit(Grid.coloredTiles, (64 + 64*k + 16*i.X, 192 + 16*i.Y, 16, 16), (16*i.color,0,16,16))
 
-    def draw_game_over(self,buffer):
-        buffer.blit(self.gameOver, (0,0))
-        
+        if self.game_over_check():
+            self.draw_game_over()
 
-    def breakAnim(self,x,y,col):
+    def draw_game_over(self, buffer):
+        buffer.blit(self.gameOver, (0, 0))
+
+    def breakAnim(self, x, y, col):
         for _ in range(20):
-             self.particles.append(particles.Break(pygame.Vector2(x, y), col))
+            self.particles.append(particles.Break(pygame.Vector2(x, y), col))
 
     def lineBreakPts(self):
-        self.score+=10*self.streak
-        self.streak+=1
+        self.score += 10 * self.streak
+        self.streak += 1
         self.keepStreak = True
 
     def mousePressEvent(self,mpos):
