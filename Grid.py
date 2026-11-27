@@ -1,5 +1,6 @@
 import random
 import pygame
+import copy
 
 
 class Tile:
@@ -18,6 +19,10 @@ class Grid:
         self.origin = (96,32)
         self.tiles = tiles
         self.parent = None
+
+    def __deepcopy__(self, memo):
+        # create a copy with self.linked_to *not copied*, just referenced.
+        return Grid(self.size,copy.deepcopy(self.tiles, memo))
 
 
     def break_line(self,line):
