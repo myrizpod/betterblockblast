@@ -1,3 +1,9 @@
 ## Better BlockBlast
 
-The game is a 8x8 grid where every turn you have to place 3 generated objects, a completed line or column is breaked and if there is not enough free case to place an object it's game over. The goal is to get the best score as you can: each object placed give you points and you can get a  streak that multiply your points if you break enough lines or columns in a row !
+Le but du jeu est de placer des objets dans une grille 8x8, sans se bloquer. 
+Chaque tour, vous obtenez trois objets choisis aléatoirement, mais de manière 
+a ce qu'il y ait tour jours au moins une manière de les placer. 
+Si vous êtes incapable de placer un objet, vous perdez la partie.
+Losqu'une ligne ou une colonne est complétée, elle se casse, libérant de la place
+et augmentant votre score. Cela fait aussi augmenter un multiplicateur de score. 
+Ce multiplicateur redevient x1 si vous n'avez pas réussi à casser au moins une ligne en un tour. 
